@@ -312,7 +312,7 @@ const tile = (on: boolean) => on ? 'ring-2 ring-lime-300 ring-offset-2 ring-offs
     <div class="mt-5 columns-2 gap-3 sm:columns-3 lg:columns-4 lg:gap-4">
       <button v-for="(it, i) in ideas" :key="i" class="group relative mb-3 block w-full break-inside-avoid overflow-hidden rounded-2xl ring-1 ring-white/[0.06] transition hover:ring-white/30 focus-visible:ring-2 focus-visible:ring-lime-300 lg:mb-4" @click="useIdea(it.state)">
         <img :src="it.src" :alt="it.state.text" class="block w-full transition duration-500 group-hover:scale-[1.03]">
-        <span class="absolute bottom-2.5 right-2.5 flex items-center gap-1.5 rounded-full px-3 py-1.5 text-xs font-semibold shadow-sm ring-1 opacity-0 backdrop-blur-md backdrop-saturate-150 transition group-hover:opacity-100 group-focus-visible:opacity-100" :class="it.light ? 'bg-white/60 text-[#111] ring-black/10' : 'bg-black/35 text-white ring-white/20'"><Icon name="shuffle" class="!size-3.5" /> Remix</span>
+        <span class="absolute bottom-2.5 right-2.5 flex items-center gap-1.5 rounded-full px-3 py-1.5 text-xs font-semibold shadow-sm ring-1 opacity-0 backdrop-blur-md backdrop-saturate-150 transition group-hover:opacity-100 group-focus-visible:opacity-100" :class="it.light ? 'bg-white/60 text-[#111] ring-black/10' : 'bg-black/35 text-white ring-white/20'">Use this</span>
       </button>
     </div>
   </section>
