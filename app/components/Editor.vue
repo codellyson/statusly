@@ -38,7 +38,7 @@ async function draw() {
   const f = fontOf(s.font)
   await document.fonts.load(`${f.weight} 100px "${f.family}"`).catch(() => {})
   render(canvas.value, s)
-  canvas.value.toBlob(b => { if (b) file = new File([b], 'saapost.png', { type: 'image/png' }) }, 'image/png')
+  canvas.value.toBlob(b => { if (b) file = new File([b], 'statusly.png', { type: 'image/png' }) }, 'image/png')
   if (tab.value === 'style') drawThumbs()
   tintUi()
 }
@@ -83,7 +83,8 @@ function undo() {
 watch(tab, t => { if (t === 'style') drawThumbs() })
 onMounted(() => { draw(); document.fonts.ready.then(draw); favs.value = loadFavs() })
 
-// Style previews: each style drawn with the current colours and seed, no text.
+// Style previews: each style drawn with the current colours and seed; type-led styles need words to show.
+const TYPE_STYLES = ['poster', 'bold', 'marker', 'card', 'quote', 'echo', 'motion']
 const thumbs = ref<Record<string, string>>({})
 let thumbKey = ''
 function drawThumbs() {
@@ -95,7 +96,7 @@ function drawThumbs() {
   small.width = small.height = 160
   const out: Record<string, string> = {}
   for (const st of STYLES) {
-    render(big, { ...s, style: st.id, size: 'square', text: '' })
+    render(big, { ...s, style: st.id, size: 'square', text: TYPE_STYLES.includes(st.id) ? 'Big words.' : '' })
     small.getContext('2d')!.drawImage(big, 0, 0, 160, 160)
     out[st.id] = small.toDataURL('image/jpeg', 0.8)
   }
@@ -118,6 +119,13 @@ function download() {
   a.download = file.name
   a.click()
   setTimeout(() => URL.revokeObjectURL(a.href), 2000)
+}
+// Uses the ready file: Safari refuses clipboard writes after an await.
+async function copy() {
+  if (!file) return
+  if (!navigator.clipboard?.write || typeof ClipboardItem === 'undefined') { download(); flash('Copying images isn’t supported here, so it downloaded instead.'); return }
+  try { await navigator.clipboard.write([new ClipboardItem({ 'image/png': file })]); flash('Copied. Paste it anywhere.') }
+  catch { flash('Couldn’t copy the image. Try Download.') }
 }
 async function share() {
   if (!file) return
@@ -247,6 +255,7 @@ const tile = (on: boolean) => on ? 'ring-2 ring-lime-300 ring-offset-2 ring-offs
         <button class="flex h-11 flex-1 items-center justify-center gap-2 rounded-full bg-lime-300 font-semibold lg:h-14 text-zinc-950 transition active:scale-[.98]" @click="share">
           <Icon name="share" /> Share
         </button>
+        <button class="glass grid size-11 shrink-0 place-items-center rounded-full text-white lg:size-14" aria-label="Copy image" title="Copy image" @click="copy"><Icon name="copy" /></button>
         <button class="glass grid size-11 shrink-0 place-items-center rounded-full text-white lg:size-14" aria-label="Download PNG" title="Download" @click="download"><Icon name="download" /></button>
         <button class="glass grid size-11 shrink-0 place-items-center rounded-full text-white lg:size-14" aria-label="Save to favourites" title="Save" @click="save"><Icon name="heart" /></button>
       </div>

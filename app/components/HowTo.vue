@@ -6,7 +6,7 @@
     </div>
     <div>
       <h2 class="text-lg font-bold text-white">2. Shuffle it</h2>
-      <p class="mt-1 text-sm text-zinc-400">Mesh gradients, film grain, patterns, frosted glass or bold shapes. Lock the colours or the style you like and shuffle the rest.</p>
+      <p class="mt-1 text-sm text-zinc-400">Mesh gradients, film grain, patterns, frosted glass, shapes or big-type posters. Lock the colours or the style you like and shuffle the rest.</p>
     </div>
     <div>
       <h2 class="text-lg font-bold text-white">3. Share it</h2>

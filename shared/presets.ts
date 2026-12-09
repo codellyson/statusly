@@ -5,7 +5,7 @@ export interface Preset {
   description: string
   h1: string
   intro: string
-  style: 'mesh' | 'grain' | 'pattern' | 'glass' | 'accent'
+  style: 'mesh' | 'grain' | 'pattern' | 'glass' | 'accent' | 'poster' | 'bold' | 'marker' | 'card' | 'quote' | 'echo' | 'motion'
   size: 'square' | 'story'
   palette: string
   font: string

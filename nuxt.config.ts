@@ -8,7 +8,7 @@ export default defineNuxtConfig({
   modules: ['@vite-pwa/nuxt'],
   css: ['~/assets/css/main.css'],
   vite: { plugins: [tailwindcss()] },
-  runtimeConfig: { public: { siteUrl: 'https://saapost.kreativekorna.com' } },
+  runtimeConfig: { public: { siteUrl: 'https://statusly.kreativekorna.com' } },
   app: {
     head: {
       htmlAttrs: { lang: 'en' },
@@ -30,8 +30,8 @@ export default defineNuxtConfig({
   pwa: {
     registerType: 'autoUpdate',
     manifest: {
-      name: 'SaaPost — text posts with cool backgrounds',
-      short_name: 'SaaPost',
+      name: 'Statusly — text posts with cool backgrounds',
+      short_name: 'Statusly',
       description: 'Type a line, shuffle a background, share it to WhatsApp, Facebook and more.',
       theme_color: '#0b0b10',
       background_color: '#0b0b10',

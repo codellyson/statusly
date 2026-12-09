@@ -4,7 +4,7 @@
     <header class="flex items-center justify-between py-2.5 lg:py-4">
       <NuxtLink to="/" class="flex items-center gap-2.5 text-lg font-extrabold tracking-tight">
         <img src="/icon.svg" alt="" class="size-8 lg:size-10">
-        SaaPost
+        Statusly
       </NuxtLink>
     </header>
     <main class="flex-1"><NuxtPage /></main>
@@ -13,7 +13,7 @@
         <div>
           <NuxtLink to="/" class="flex items-center gap-2.5 text-lg font-extrabold tracking-tight">
             <img src="/icon.svg" alt="" class="size-9">
-            SaaPost
+            Statusly
           </NuxtLink>
           <p class="mt-3 max-w-xs text-sm text-zinc-400">Text posts with cool backgrounds. Free, no sign-up, and made on your device.</p>
         </div>
@@ -34,7 +34,7 @@
           </ul>
         </nav>
       </div>
-      <p class="mt-8 border-t border-white/[0.06] pt-5 text-xs text-zinc-500">© {{ new Date().getFullYear() }} SaaPost · A <a href="https://kreativekorna.com" class="text-zinc-400 hover:text-lime-300">KreativeKorna</a> app</p>
+      <p class="mt-8 border-t border-white/[0.06] pt-5 text-xs text-zinc-500">© {{ new Date().getFullYear() }} Statusly · A <a href="https://kreativekorna.com" class="text-zinc-400 hover:text-lime-300">KreativeKorna</a> app</p>
     </footer>
   </div>
 </template>
