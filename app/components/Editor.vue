@@ -81,7 +81,7 @@ function undo() {
   Object.assign(s, JSON.parse(prev))
 }
 watch(tab, t => { if (t === 'style') drawThumbs() })
-onMounted(() => { draw(); document.fonts.ready.then(draw); favs.value = loadFavs() })
+onMounted(() => { draw(); document.fonts.ready.then(() => { draw(); drawIdeas() }); favs.value = loadFavs() })
 
 // Style previews: each style drawn with the current colours and seed; type-led styles need words to show.
 const TYPE_STYLES = ['poster', 'bold', 'marker', 'card', 'quote', 'echo', 'motion']
@@ -101,6 +101,34 @@ function drawThumbs() {
     out[st.id] = small.toDataURL('image/jpeg', 0.8)
   }
   thumbs.value = out
+}
+
+// Ideas gallery: example posts drawn one per tick so the editor stays responsive; a tap loads one to remix.
+const ideas = ref<{ state: PostState, src: string, light: boolean }[]>([])
+async function drawIdeas() {
+  const big = document.createElement('canvas')
+  const small = document.createElement('canvas')
+  for (const idea of IDEAS) {
+    const st: PostState = { ...s, align: 'center', textColor: 'auto', grain: true, ...idea }
+    const f = fontOf(st.font)
+    await document.fonts.load(`${f.weight} 100px "${f.family}"`).catch(() => {})
+    render(big, st)
+    small.width = 360; small.height = Math.round(360 * big.height / big.width)
+    const sc = small.getContext('2d', { willReadFrequently: true })!
+    sc.drawImage(big, 0, 0, small.width, small.height)
+    // read the corner under the Remix pill so the pill can match it: light glass on light posts, dark glass on dark
+    const d = sc.getImageData(small.width - 120, small.height - 50, 110, 40).data
+    const lums: number[] = []
+    for (let i = 0; i < d.length; i += 16) lums.push(luminance(d[i]!, d[i + 1]!, d[i + 2]!))
+    ideas.value.push({ state: st, src: small.toDataURL('image/jpeg', 0.85), light: pickTextColor(lums).color !== '#ffffff' })
+    await new Promise(r => setTimeout(r))
+  }
+}
+function useIdea(st: PostState) {
+  Object.assign(s, JSON.parse(JSON.stringify(st)))
+  lockPalette.value = lockStyle.value = true
+  tab.value = 'text'
+  window.scrollTo({ top: 0, behavior: 'smooth' })
 }
 
 const rand = <T,>(xs: readonly T[]) => xs[Math.floor(Math.random() * xs.length)]!
@@ -161,6 +189,7 @@ const tile = (on: boolean) => on ? 'ring-2 ring-lime-300 ring-offset-2 ring-offs
 </script>
 
 <template>
+  <div>
   <div class="lg:grid lg:grid-cols-[minmax(0,1fr)_400px] lg:grid-rows-[auto_auto_1fr] lg:items-start lg:gap-x-6 lg:gap-y-4">
     <div aria-hidden="true" class="pointer-events-none fixed inset-0 -z-10 overflow-hidden">
       <img v-if="ambient" :src="ambient" alt="" class="size-full scale-125 object-cover opacity-50 blur-[100px] saturate-[1.8] transition-opacity duration-700">
@@ -273,5 +302,19 @@ const tile = (on: boolean) => on ? 'ring-2 ring-lime-300 ring-offset-2 ring-offs
           </div>
         </div>
       </div>
+  </div>
+
+  <section v-if="ideas.length" class="mt-14" aria-labelledby="ideas">
+    <div class="flex items-baseline justify-between gap-4">
+      <h2 id="ideas" class="text-xl font-extrabold tracking-tight lg:text-2xl">Ideas</h2>
+      <p class="text-sm text-zinc-500">Tap one to make it yours</p>
+    </div>
+    <div class="mt-5 columns-2 gap-3 sm:columns-3 lg:columns-4 lg:gap-4">
+      <button v-for="(it, i) in ideas" :key="i" class="group relative mb-3 block w-full break-inside-avoid overflow-hidden rounded-2xl ring-1 ring-white/[0.06] transition hover:ring-white/30 focus-visible:ring-2 focus-visible:ring-lime-300 lg:mb-4" @click="useIdea(it.state)">
+        <img :src="it.src" :alt="it.state.text" class="block w-full transition duration-500 group-hover:scale-[1.03]">
+        <span class="absolute bottom-2.5 right-2.5 flex items-center gap-1.5 rounded-full px-3 py-1.5 text-xs font-semibold shadow-sm ring-1 opacity-0 backdrop-blur-md backdrop-saturate-150 transition group-hover:opacity-100 group-focus-visible:opacity-100" :class="it.light ? 'bg-white/60 text-[#111] ring-black/10' : 'bg-black/35 text-white ring-white/20'"><Icon name="shuffle" class="!size-3.5" /> Remix</span>
+      </button>
+    </div>
+  </section>
   </div>
 </template>

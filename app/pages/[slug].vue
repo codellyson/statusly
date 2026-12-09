@@ -15,11 +15,10 @@ const preset = { style: p.style, size: p.size, font: p.font, text: p.text, color
 
 <template>
   <div>
-    <section class="pb-3 lg:pb-5 lg:pt-2">
-      <h1 class="truncate text-lg font-extrabold tracking-tight sm:text-2xl lg:whitespace-normal lg:text-3xl">{{ p!.h1 }}</h1>
-      <p class="mt-1.5 hidden max-w-2xl text-zinc-400 lg:block">{{ p!.intro }}</p>
+    <section class="flex items-baseline gap-3 pb-3 lg:pb-4">
+      <h1 class="truncate text-base font-bold tracking-tight lg:shrink-0 lg:text-lg">{{ p!.h1 }}</h1>
+      <p class="hidden truncate text-sm text-zinc-500 lg:block">{{ p!.intro }}</p>
     </section>
     <Editor :preset="preset" />
-    <HowTo />
   </div>
 </template>
